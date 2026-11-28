@@ -9,6 +9,7 @@ Projeto novo, separado da automação de confirmação por WhatsApp.
 - 28/11/2026: nada é faturado de verdade sem autorização expressa do Pedro. O robô para antes do "Confirmar".
 - 28/11/2026: sem lote XML TISS. A responsável nunca o usou e a Amplimed não regista as presenças das terapias.
   O robô preenche o formulário do portal.
+- 28/11/2026: as datas das sessões são digitadas pela equipa a partir da guia em papel (sem foto nem leitura automática).
 - O login, o captcha e os códigos ficam com uma pessoa. Dados de pacientes nunca vão para o git.
 
 ## Estado atual (28/11/2026)
@@ -18,5 +19,5 @@ Projeto novo, separado da automação de confirmação por WhatsApp.
 - Ainda não há código.
 
 ## Próximos passos
-1. Pedro aprova o plano e decide como entram as datas das sessões.
+1. Pedro aprova o plano (a forma de entrar as datas já está decidida).
 2. Fase 1: mapear o portal em modo leitura, sem submeter nada.

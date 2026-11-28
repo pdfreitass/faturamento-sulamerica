@@ -18,7 +18,7 @@ persistente), SQLite local e pytest.
 - Uma guia a faturar tem: a matrícula, os últimos dígitos da senha (para escolher a autorização), o tipo de terapia,
   as datas das sessões e, se o portal não os trouxer, o solicitante e os números da VPP.
 - Uma tabela de configuração por terapia (código, valor, indicação clínica, tipo de atendimento e de consulta), preenchida com a responsável.
-- A forma de entrar as datas é a decisão em aberto: **a recepção digita** num formulário simples, ou **foto da folha** lida pelo programa e conferida.
+- **As datas são digitadas pela equipa** a partir da guia em papel (decisão do Pedro, 28/11/2026), num formulário simples por guia.
 - Os dados ficam no SQLite local (fora do git).
 
 ## Fase 3: preencher em modo conferência
@@ -34,6 +34,6 @@ persistente), SQLite local e pytest.
 - Mais tarde, se fizer sentido: entrar no painel da automação de confirmação como mais uma automação.
 
 ## O que é preciso do Pedro ou da responsável antes da Fase 2
-1. Decidir como entram as datas das sessões.
+1. ~~Decidir como entram as datas das sessões~~: a equipa digita (28/11/2026).
 2. A tabela de códigos, valores, indicação clínica e tipo de consulta de cada terapia.
 3. As dúvidas de `PROBLEMAS.md`.
