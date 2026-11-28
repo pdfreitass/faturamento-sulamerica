@@ -3,8 +3,11 @@
 ## Em aberto
 - ❓ **"Por pacote e por mês".** Um pacote que atravessa dois meses é faturado em duas partes (cada mês com as suas sessões)?
 - ❓ **Sessões antes da data da autorização.** São lançadas com a data da autorização. É regra da SulAmérica ou é para o portal aceitar?
-- ❓ **Códigos e valores por terapia.** A fisioterapia tem 2 códigos autorizados: as mesmas datas vão nos dois? Falta a tabela
+- ❓ **Códigos e valores por terapia.** A fisioterapia tem 2 códigos autorizados: pela folha presencial, cada data vale para os dois (confirmar). Falta a tabela
   de códigos, valores, indicação clínica e tipo de consulta de cada procedimento (prometida pela responsável).
+- ❓ **Profissional executante.** A folha presencial tem o executante (o fisioterapeuta, com o conselho e o CBO). O portal
+  pede-o em algum campo (por exemplo, "membro de equipe" nos procedimentos)? No vídeo não se viu.
+- ❓ **Médico solicitante.** A VPP não o traz. Vem sempre do pedido médico, ou o portal já o preenche?
 - ❓ **Hora da sessão.** Tem de ser a hora real?
 - ❓ **Outros tipos de guia.** Consultas médicas, psicologia, fono, TO e nutrição usam o mesmo ecrã SADT?
 - ❓ **Dados da VPP no portal.** A VPP sai do portal: o nº da guia, a senha e as datas talvez já venham preenchidos ou

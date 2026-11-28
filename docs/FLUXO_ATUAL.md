@@ -9,6 +9,24 @@ Sem dados de pacientes nem de profissionais neste ficheiro. O vídeo e as imagen
 - **Folha de frequência / comprovante presencial**: as datas de cada sessão, assinadas pelo paciente.
 - O pedido médico, com o médico solicitante e o CRM.
 
+## Os dois papéis em detalhe (fotos de 28/11/2026, sem dados copiados)
+**VPP: Validação Prévia de Procedimentos / Solicitação de SP/SADT** (impressa do portal no dia da autorização)
+- Dados da solicitação: código na operadora (Climeq), nº da guia (operadora), nº da guia principal, **senha**, status
+  (Autorizado), nº da guia no prestador, CNES, data da solicitação, **data da autorização**, **data de validade**.
+- Beneficiário: nome, nascimento, sexo, plano, produto, **carteira (matrícula)**.
+- Atendimento: data, caráter (Eletivo).
+- **Procedimentos:** código, descrição, **quantidade solicitada e autorizada** por código (ex.: 12 e 12, ou 20 e 20).
+  A descrição do código parece ser a indicação clínica do portal (ex.: "patologia neurológica...").
+- **Não traz o médico solicitante:** esse vem do pedido médico.
+
+**Guia Comprovante Presencial** (folha da SulAmérica preenchida à mão)
+- Cabeçalho: registro ANS, nº da guia do prestador, código na operadora, contratado, CNES, **profissional executante**
+  (conselho, nº, UF, CBO).
+- Até 25 linhas, **uma por sessão**: data do atendimento, nº da carteira, nome do beneficiário, nº da guia principal e
+  **assinatura do paciente**.
+- A equipa anota à mão no topo os códigos autorizados e a quantidade, e às vezes a validade.
+- Cada data parece valer para **os dois códigos** (os dois estão anotados no topo da mesma folha).
+
 ## Passo a passo no portal
 1. Login em saude.sulamericaseguros.com.br (prestador). A sessão expira em cerca de 30 min.
 2. **Serviços Médicos › Contas Médicas › Faturamento (TISS 3) › Validar Procedimento Autorizado**.
