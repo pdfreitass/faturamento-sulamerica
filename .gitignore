@@ -1,0 +1,37 @@
+# Segredos e configuração local: nunca versionar
+.env
+.env.*
+!.env.example
+
+# Dados de pacientes (guias, datas de sessões, carteirinhas): ficam só na máquina
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.csv
+dados/*
+!dados/*.exemplo.json
+capturas/
+relatorios/
+logs/
+*.log
+
+# Vídeos, fotos e áudios do processo (mostram pacientes)
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.jpg
+*.jpeg
+*.png
+
+# Sessão do navegador do portal (contém login)
+perfil_*/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
