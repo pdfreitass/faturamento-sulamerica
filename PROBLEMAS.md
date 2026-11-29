@@ -1,7 +1,6 @@
 # Problemas e dúvidas
 
 ## Em aberto
-- ❓ **Autorização da responsável para seguir.** A última pergunta do mockup ("autoriza seguirmos?") não apareceu na resposta recebida.
 - ❓ **Que terapia é cada código 5000xxxx.** 50000470 (59,66), 50000616 (59,66) e 50000080 (61,92): psicologia, fono, TO ou nutrição?
   Cada um usa um código só, ou também dois códigos com as mesmas datas, como a fisio?
 - ❓ **Que guia usam as consultas médicas.** Não são SADT (por agora ficam fora da automação).
@@ -15,6 +14,7 @@
 - ❓ **Dados da VPP no portal.** Talvez o portal já traga o nº da guia, a senha e as datas preenchidos. Confirmar ao mapear o portal.
 
 ## Resolvidos
+- ✅ **Autorização para seguir** (29/11/2026). O Pedro confirmou que a responsável autorizou.
 - ✅ **Psico, fono e TO usam o SADT** (29/11/2026). Tal como a fisio. A indicação clínica da TO é patologia neurológica.
 - ✅ **Solicitante** (29/11/2026). É sempre o mesmo médico. Os dados estão em `config/faturamento.json`.
 - ✅ **Sessões antes da data da autorização** (29/11/2026). Ficam com a data da autorização: é regra da SulAmérica.
