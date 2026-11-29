@@ -7,6 +7,7 @@ com Playwright, porque não há API da SulAmérica.
 - Mockup que a responsável aprovou: [docs/mockup-faturamento-guia.html](docs/mockup-faturamento-guia.html)
 - Plano proposto: [docs/PLANO.md](docs/PLANO.md)
 - Estado e decisões: [docs/ESTADO_DO_PROJETO.md](docs/ESTADO_DO_PROJETO.md)
+- **Instalar e usar na clínica: [docs/INSTALAR_NA_CLINICA.md](docs/INSTALAR_NA_CLINICA.md)**
 
 ## Guias por faturar (Fase 2)
 

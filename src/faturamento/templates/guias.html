@@ -41,26 +41,26 @@
         <form method="post" action="/guias" class="form-guia" novalidate>
           <fieldset>
             <legend>Da VPP (autorização)</legend>
-            <label for="carteira">Carteira do paciente</label>
+            <label for="carteira">Carteira do beneficiário <span class="texto-suave">(20 dígitos)</span></label>
             <input id="carteira" name="carteira" class="campo-texto" inputmode="numeric" autocomplete="off"
                    placeholder="567 88888 0000 0000 0000" value="{{ valores.carteira }}"
                    {% if erros.carteira %}aria-invalid="true" aria-describedby="erro-carteira"{% endif %}>
             {{ erro('carteira') }}
-            <label for="senha">Senha</label>
+            <label for="senha">Senha <span class="texto-suave">(10 dígitos, é o nº da autorização)</span></label>
             <input id="senha" name="senha" class="campo-texto" inputmode="numeric" autocomplete="off"
                    placeholder="10 dígitos" value="{{ valores.senha }}"
                    {% if erros.senha %}aria-invalid="true" aria-describedby="erro-senha"{% endif %}>
             {{ erro('senha') }}
             <div class="par-campos">
               <div>
-                <label for="guia_prestador">Nº da guia no prestador</label>
+                <label for="guia_prestador">Nº da Guia no Prestador</label>
                 <input id="guia_prestador" name="guia_prestador" class="campo-texto" inputmode="numeric" autocomplete="off"
                        placeholder="9 dígitos" value="{{ valores.guia_prestador }}"
                        {% if erros.guia_prestador %}aria-invalid="true" aria-describedby="erro-guia_prestador"{% endif %}>
                 {{ erro('guia_prestador') }}
               </div>
               <div>
-                <label for="validade">Data de validade</label>
+                <label for="validade">Data de Validade da VPP</label>
                 <input id="validade" name="validade" class="campo-texto" inputmode="numeric" autocomplete="off"
                        placeholder="dd/mm/aaaa" value="{{ valores.validade }}"
                        {% if erros.validade %}aria-invalid="true" aria-describedby="erro-validade"{% endif %}>
