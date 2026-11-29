@@ -35,3 +35,6 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Imagens da propria pagina (logotipo, icone): sem pacientes
+!src/faturamento/static/*.png

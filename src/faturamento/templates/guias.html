@@ -1,0 +1,133 @@
+{% macro icone(nome, classe="") -%}
+<svg class="ic {{ classe }}" aria-hidden="true" focusable="false"><use href="/static/icones/lucide.svg#i-{{ nome }}"></use></svg>
+{%- endmacro %}
+{% macro erro(campo) -%}
+{% if erros.get(campo) %}<p class="campo-erro" id="erro-{{ campo }}">{{ icone('triangle-alert') }}{{ erros[campo] }}</p>{% endif %}
+{%- endmacro %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guias por faturar · Faturamento SulAmérica</title>
+  <link rel="icon" href="/static/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/static/estilo.css">
+  <link rel="stylesheet" href="/static/guias.css">
+</head>
+<body>
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+  <aside class="lateral" aria-label="Navegação principal">
+    <a class="marca" href="/">
+      <img class="marca-logo" src="/static/logo-climeq.png" width="40" height="40" alt="" aria-hidden="true">
+      <span class="marca-nome">Climeq</span>
+      <span class="marca-sub">Faturamento SulAmérica</span>
+    </a>
+    <nav class="menu">
+      <a href="/" class="menu-item ativo" aria-current="page">{{ icone('inbox') }}<span class="rotulo-longo">Guias por faturar</span></a>
+    </nav>
+  </aside>
+
+  <main id="conteudo" class="conteudo">
+    <header class="cabeca">
+      <h1>Guias por faturar</h1>
+      <p class="cabeca-sub">Registe cada guia com os dados da VPP e as datas da guia comprovante presencial. O robô vai buscar ao portal o resto: a data da autorização, os códigos e as quantidades autorizadas.</p>
+    </header>
+
+    {% if aviso %}<p class="aviso-{{ aviso[0] }} aviso-guias" role="status">{{ icone('circle-check' if aviso[0] == 'ok' else 'circle-x') }}{{ aviso[1] }}</p>{% endif %}
+
+    <div class="grelha-guias">
+      <section class="bloco" aria-labelledby="nova-titulo">
+        <div class="bloco-cabeca"><h2 id="nova-titulo">Nova guia</h2></div>
+        <form method="post" action="/guias" class="form-guia" novalidate>
+          <fieldset>
+            <legend>Da VPP (autorização)</legend>
+            <label for="carteira">Carteira do paciente</label>
+            <input id="carteira" name="carteira" class="campo-texto" inputmode="numeric" autocomplete="off"
+                   placeholder="567 88888 0000 0000 0000" value="{{ valores.carteira }}"
+                   {% if erros.carteira %}aria-invalid="true" aria-describedby="erro-carteira"{% endif %}>
+            {{ erro('carteira') }}
+            <label for="senha">Senha</label>
+            <input id="senha" name="senha" class="campo-texto" inputmode="numeric" autocomplete="off"
+                   placeholder="10 dígitos" value="{{ valores.senha }}"
+                   {% if erros.senha %}aria-invalid="true" aria-describedby="erro-senha"{% endif %}>
+            {{ erro('senha') }}
+            <div class="par-campos">
+              <div>
+                <label for="guia_prestador">Nº da guia no prestador</label>
+                <input id="guia_prestador" name="guia_prestador" class="campo-texto" inputmode="numeric" autocomplete="off"
+                       placeholder="9 dígitos" value="{{ valores.guia_prestador }}"
+                       {% if erros.guia_prestador %}aria-invalid="true" aria-describedby="erro-guia_prestador"{% endif %}>
+                {{ erro('guia_prestador') }}
+              </div>
+              <div>
+                <label for="validade">Data de validade</label>
+                <input id="validade" name="validade" class="campo-texto" inputmode="numeric" autocomplete="off"
+                       placeholder="dd/mm/aaaa" value="{{ valores.validade }}"
+                       {% if erros.validade %}aria-invalid="true" aria-describedby="erro-validade"{% endif %}>
+                {{ erro('validade') }}
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Da guia comprovante presencial</legend>
+            <p class="texto-suave">Clique nos dias das sessões. Clique outra vez para desmarcar.</p>
+            <div class="calendario" data-calendario data-hoje="{{ hoje.isoformat() }}">
+              <div class="cal-topo">
+                <button type="button" class="botao botao-discreto cal-nav" data-mes="-1" aria-label="Mês anterior"><span aria-hidden="true">‹</span></button>
+                <p class="cal-titulo" aria-live="polite"></p>
+                <button type="button" class="botao botao-discreto cal-nav" data-mes="1" aria-label="Mês seguinte"><span aria-hidden="true">›</span></button>
+              </div>
+              <div class="cal-grade" role="group" aria-label="Dias do mês"></div>
+            </div>
+            <input type="hidden" name="sessoes" value="{{ valores.sessoes }}" data-sessoes>
+            <p class="cal-resumo" data-resumo aria-live="polite"></p>
+            {{ erro('sessoes') }}
+          </fieldset>
+
+          <button class="botao botao-principal">{{ icone('check') }}Guardar guia</button>
+        </form>
+      </section>
+
+      <section class="bloco" aria-labelledby="lista-titulo">
+        <div class="bloco-cabeca">
+          <h2 id="lista-titulo">Lista</h2>
+          <span class="texto-suave">{{ guias|length }} guia(s){% if por_faturar %} · {{ por_faturar }} por faturar{% endif %}</span>
+        </div>
+        {% if guias %}
+        <div class="tabela-caixa">
+          <table class="tabela">
+            <thead><tr><th>Carteira</th><th>Senha</th><th>Sessões</th><th>Validade</th><th>Estado</th><th><span class="sr">Ações</span></th></tr></thead>
+            <tbody>
+            {% for g in guias %}{% set e = rotulos_estado[g.estado] %}
+              <tr>
+                <td class="num">{{ mascarar(g.carteira, 3, 4) }}</td>
+                <td class="num">{{ mascarar(g.senha, 0, 4) }}</td>
+                <td>{{ g.sessoes|length }} {{ 'sessão' if g.sessoes|length == 1 else 'sessões' }}
+                  <span class="texto-suave sessoes-datas">{% for d in g.sessoes %}{{ d.strftime('%d/%m') }}{{ ', ' if not loop.last }}{% endfor %}</span></td>
+                <td class="num">{{ g.validade.strftime('%d/%m/%Y') }}</td>
+                <td><span class="selo selo-{{ e[0] }}">{{ icone(e[1]) }}<span>{{ e[2] }}</span></span>
+                  {% if g.motivo %}<span class="texto-suave motivo">{{ g.motivo }}</span>{% endif %}</td>
+                <td>{% if g.estado.value in ('por_faturar', 'problema') %}
+                  <form method="post" action="/guias/{{ g.id }}/apagar" data-confirmar="Apagar esta guia da lista?">
+                    <button class="botao botao-discreto">Apagar</button>
+                  </form>{% endif %}</td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="texto-suave nota-robo">{{ icone('lock') }}O botão "Faturar", que manda o robô ao portal, entra no passo seguinte. Por agora a lista só guarda as guias.</p>
+        {% else %}
+        <div class="vazio">
+          {{ icone('inbox', 'vazio-ic') }}
+          <p class="vazio-titulo">Registe a primeira guia</p>
+          <p class="vazio-texto">Preencha a "Nova guia" com a VPP e as datas das sessões. Ela aparece aqui, à espera do robô.</p>
+        </div>
+        {% endif %}
+      </section>
+    </div>
+  </main>
+  <script src="/static/guias.js" defer></script>
+</body>
+</html>

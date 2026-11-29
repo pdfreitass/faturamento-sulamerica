@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "guias-por-faturar",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "python", "-m", "faturamento.painel"],
+      "port": 8020
+    }
+  ]
+}

@@ -22,7 +22,12 @@ Projeto novo, separado da automação de confirmação por WhatsApp.
 - 29/11/2026: o Pedro aprovou o plano e a Bruna autorizou seguir. **Fase 1 em curso:** o gravador de telas (`mapear_portal.bat`) está pronto
   e testado com páginas falsas. Falta uma pessoa fazer o login e percorrer as telas.
 
+- 29/11/2026: **Fase 2 feita:** página "Guias por faturar" (`guias_por_faturar.bat`), com o registo das guias, a validação,
+  o calendário das sessões e a lista com o estado. 33 testes.
+
 ## Próximos passos
-1. Correr `mapear_portal.bat`, fazer o login e gravar cada tela (ver o README).
-2. Rever `capturas/mapa_*.md` e passar a versão limpa para `docs/MAPA_DO_PORTAL.md`.
-3. Fase 2: formulário de digitação das guias.
+1. Fase 3: botão "Faturar". O robô pega em cada guia "por faturar", preenche-a no portal como no teste de 29/11, lê a data
+   da autorização e os códigos autorizados, aplica as regras (quantidade autorizada, datas antes da autorização) e para
+   antes do Confirmar (estado "esperando conferência").
+2. Instalar no PC da clínica (git clone, uv sync, login do faturamento).
+3. Esclarecer com a Bruna o "Fechamento de lote" e os códigos 5000xxxx.

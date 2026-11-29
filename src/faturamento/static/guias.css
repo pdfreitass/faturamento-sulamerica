@@ -1,0 +1,30 @@
+/* Página "Guias por faturar": só o que o estilo.css do painel não tem. */
+.grelha-guias { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: var(--e-5, 24px); align-items: start; }
+@media (max-width: 960px) { .grelha-guias { grid-template-columns: minmax(0, 1fr); } }
+
+.form-guia fieldset { border: 0; margin: 0 0 18px; padding: 0; }
+.form-guia legend { font-weight: 600; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-3); margin-bottom: 8px; }
+.form-guia label { display: block; font-size: 0.9rem; color: var(--texto-2); margin: 10px 0 4px; }
+.form-guia .campo-texto { width: 100%; font-variant-numeric: tabular-nums; }
+.form-guia [aria-invalid="true"] { border-color: var(--erro, #b42318); }
+.par-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.campo-erro { display: flex; gap: 6px; align-items: flex-start; margin: 6px 0 0; font-size: 0.85rem; color: var(--erro, #b42318); }
+.campo-erro .ic { flex: none; margin-top: 2px; }
+
+.calendario { border: 1px solid var(--linha); border-radius: 10px; padding: 10px; background: var(--superficie-2); }
+.cal-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.cal-titulo { margin: 0; font-weight: 600; }
+.cal-nav { min-width: 40px; font-size: 1.2rem; }
+.cal-grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-semana { text-align: center; font-size: 0.75rem; color: var(--texto-3); padding: 2px 0; }
+.cal-dia { height: 38px; border: 1px solid var(--linha); border-radius: 8px; background: var(--superficie); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; color: var(--texto); }
+.cal-dia:hover { border-color: var(--marca-500); }
+.cal-dia:focus-visible { outline: 2px solid var(--ceu-500); outline-offset: 1px; }
+.cal-dia[aria-pressed="true"] { background: var(--marca-600); border-color: var(--marca-600); color: #fff; font-weight: 600; }
+.cal-dia:disabled { color: var(--texto-3); background: transparent; border-style: dashed; cursor: not-allowed; }
+.cal-hoje { box-shadow: inset 0 0 0 2px var(--ceu-500); }
+.cal-resumo { margin: 8px 0 0; font-size: 0.9rem; color: var(--texto-2); }
+
+.aviso-guias { display: flex; gap: 8px; align-items: center; margin: 0 0 16px; }
+.sessoes-datas, .motivo { display: block; font-size: 0.8rem; }
+.nota-robo { display: flex; gap: 6px; align-items: center; margin-top: 12px; }

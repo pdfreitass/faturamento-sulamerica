@@ -8,6 +8,16 @@ com Playwright, porque não há API da SulAmérica.
 - Plano proposto: [docs/PLANO.md](docs/PLANO.md)
 - Estado e decisões: [docs/ESTADO_DO_PROJETO.md](docs/ESTADO_DO_PROJETO.md)
 
+## Guias por faturar (Fase 2)
+
+Duplo clique em `guias_por_faturar.bat` (ou `uv run python -m faturamento.painel`), que abre http://127.0.0.1:8020.
+
+- **Nova guia:** da VPP, a carteira, a senha, o nº da guia no prestador e a validade; da guia comprovante presencial,
+  as datas das sessões, clicadas no calendário.
+- A lista mostra a carteira e a senha mascaradas e o estado de cada guia. As guias ficam em `dados/faturamento.db`
+  (só neste PC, fora do git).
+- O botão "Faturar" (o robô no portal) entra na Fase 3.
+
 ## Fase 1: mapear o portal (só leitura)
 
 Duplo clique em `mapear_portal.bat` (ou `uv run python -m faturamento.gravar_telas`).
