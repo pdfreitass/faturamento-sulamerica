@@ -20,7 +20,9 @@ persistente), SQLite local e pytest.
 - Uma tabela de configuração por terapia (código, valor, indicação clínica, tipo de atendimento e de consulta), preenchida com a responsável.
 - **As datas são digitadas pela equipa** a partir da guia em papel (decisão do Pedro, 28/11/2026), num formulário simples por guia.
 - **Página "Guias por faturar"** (decisão do Pedro, 29/11/2026), no estilo do painel das confirmações, a correr no PC da clínica:
-  - "Nova guia": carteira e senha (da VPP) e as datas das sessões clicadas num calendário (da guia comprovante presencial);
+  - "Nova guia" (campos confirmados no teste de 29/11): da VPP, a carteira, a senha, o "Nº da Guia no Prestador" e a validade;
+    da guia comprovante presencial, as datas das sessões clicadas num calendário. A data da autorização e os códigos
+    autorizados o robô lê sozinho no portal (lista de autorizações e procedimentos pré-preenchidos);
   - lista com o estado de cada guia: por faturar, à espera de conferência, faturada, ou com problema e o motivo;
   - botão "Faturar", que manda o robô tratar as guias uma a uma.
 - O resto (códigos, valores, solicitante, campos fixos) vem de `config/faturamento.json` e do portal.
