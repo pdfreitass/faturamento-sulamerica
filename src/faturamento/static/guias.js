@@ -67,3 +67,20 @@
   desenhar();
   atualizarResumo();
 })();
+
+// Enquanto o robô trabalha, mostra a fase e recarrega a lista quando ele acabar.
+(() => {
+  const barra = document.querySelector("[data-robo]");
+  if (!barra || barra.dataset.aCorrer !== "sim") return;
+  const fase = barra.querySelector("[data-fase]");
+  let anterior = "";
+  setInterval(async () => {
+    try {
+      const e = await (await fetch("/estado")).json();
+      if (fase) fase.textContent = e.fase;
+      if (e.feitas !== anterior && anterior !== "") location.reload();
+      anterior = e.feitas;
+      if (!e.a_correr) location.reload();
+    } catch (_) { /* servidor a reiniciar: tenta de novo */ }
+  }, 2000);
+})();

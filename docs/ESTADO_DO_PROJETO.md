@@ -25,9 +25,11 @@ Projeto novo, separado da automação de confirmação por WhatsApp.
 - 29/11/2026: **Fase 2 feita:** página "Guias por faturar" (`guias_por_faturar.bat`), com o registo das guias, a validação,
   o calendário das sessões e a lista com o estado. 33 testes.
 
+- 29/11/2026: **Fase 3 feita (modo conferência):** botão "Faturar" na página. O robô (`portal.py`, `robo.py`, regras em `regras.py`)
+  preenche cada guia e para antes do Confirmar; a pessoa confere, confirma no portal e marca "Já confirmei no portal".
+  Está testado num portal falso com os mesmos seletores (48 testes). **Ainda não correu no portal real.**
+
 ## Próximos passos
-1. Fase 3: botão "Faturar". O robô pega em cada guia "por faturar", preenche-a no portal como no teste de 29/11, lê a data
-   da autorização e os códigos autorizados, aplica as regras (quantidade autorizada, datas antes da autorização) e para
-   antes do Confirmar (estado "esperando conferência").
-2. Instalar no PC da clínica (git clone, uv sync, login do faturamento).
-3. Esclarecer com a Bruna o "Fechamento de lote" e os códigos 5000xxxx.
+1. Instalar no PC da clínica (git clone, uv sync) e fazer a primeira corrida real com 1 guia, em modo conferência.
+2. Esclarecer com a Bruna o "Fechamento de lote", os códigos 5000xxxx e a indicação da nutrição.
+3. Fase 4 (só com a autorização do Pedro): o robô clica em Confirmar sozinho e lê o número do protocolo.

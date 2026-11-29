@@ -94,6 +94,19 @@
           <h2 id="lista-titulo">Lista</h2>
           <span class="texto-suave">{{ guias|length }} guia(s){% if por_faturar %} · {{ por_faturar }} por faturar{% endif %}</span>
         </div>
+        <div class="robo-barra" data-robo data-a-correr="{{ 'sim' if robo.a_correr else 'nao' }}">
+          {% if robo.a_correr %}
+            <p class="robo-fase">{{ icone('loader-circle', 'roda') }}<span data-fase>{{ robo.fase }}</span></p>
+            <form method="post" action="/robo/fechar"><button class="botao botao-discreto">Fechar o Chrome do robô</button></form>
+          {% else %}
+            <form method="post" action="/faturar">
+              <button class="botao botao-principal" {% if not por_faturar %}aria-disabled="true"{% endif %}>{{ icone('play') }}Faturar {{ por_faturar }} guia(s)</button>
+            </form>
+            <p class="texto-suave">{{ icone('lock') }}Modo conferência: o robô preenche cada guia e <strong>para antes do Confirmar</strong>.
+              A guia fica aberta numa aba do Chrome do robô para conferir e confirmar.</p>
+            {% if robo.registo %}<p class="texto-suave">Última vez: {{ robo.fase }}</p>{% endif %}
+          {% endif %}
+        </div>
         {% if guias %}
         <div class="tabela-caixa">
           <table class="tabela">
@@ -108,16 +121,23 @@
                 <td class="num">{{ g.validade.strftime('%d/%m/%Y') }}</td>
                 <td><span class="selo selo-{{ e[0] }}">{{ icone(e[1]) }}<span>{{ e[2] }}</span></span>
                   {% if g.motivo %}<span class="texto-suave motivo">{{ g.motivo }}</span>{% endif %}</td>
-                <td>{% if g.estado.value in ('por_faturar', 'problema') %}
+                <td class="acoes-guia">
+                  {% if g.estado.value == 'em_conferencia' %}
+                  <form method="post" action="/guias/{{ g.id }}/faturada" data-confirmar="Já conferiu e clicou em Confirmar no portal?">
+                    <button class="botao botao-principal">Já confirmei no portal</button></form>
+                  {% endif %}
+                  {% if g.estado.value in ('em_conferencia', 'problema') %}
+                  <form method="post" action="/guias/{{ g.id }}/voltar"><button class="botao botao-discreto">Voltar a por faturar</button></form>
+                  {% endif %}
+                  {% if g.estado.value in ('por_faturar', 'problema') %}
                   <form method="post" action="/guias/{{ g.id }}/apagar" data-confirmar="Apagar esta guia da lista?">
-                    <button class="botao botao-discreto">Apagar</button>
-                  </form>{% endif %}</td>
+                    <button class="botao botao-discreto">Apagar</button></form>
+                  {% endif %}</td>
               </tr>
             {% endfor %}
             </tbody>
           </table>
         </div>
-        <p class="texto-suave nota-robo">{{ icone('lock') }}O botão "Faturar", que manda o robô ao portal, entra no passo seguinte. Por agora a lista só guarda as guias.</p>
         {% else %}
         <div class="vazio">
           {{ icone('inbox', 'vazio-ic') }}

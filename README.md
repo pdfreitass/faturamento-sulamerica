@@ -16,7 +16,15 @@ Duplo clique em `guias_por_faturar.bat` (ou `uv run python -m faturamento.painel
   as datas das sessões, clicadas no calendário.
 - A lista mostra a carteira e a senha mascaradas e o estado de cada guia. As guias ficam em `dados/faturamento.db`
   (só neste PC, fora do git).
-- O botão "Faturar" (o robô no portal) entra na Fase 3.
+- **Faturar (Fase 3, modo conferência):** abre o Chrome do robô (perfil `perfil_sulamerica/`). Uma pessoa faz o login.
+  Para cada guia por faturar, o robô:
+  - pesquisa a carteira e abre a autorização cuja nº é a senha;
+  - lê a data da autorização e os códigos e quantidades autorizados;
+  - preenche a guia e confere o total;
+  - **para antes do Confirmar**, deixando a guia aberta numa aba.
+
+  Depois de conferir e confirmar no portal, carrega-se em "Já confirmei no portal" na lista. Se algo não bater
+  (sessões a mais, código sem valor, total diferente, alerta do portal), a guia fica em "Problema" com o motivo.
 
 ## Fase 1: mapear o portal (só leitura)
 

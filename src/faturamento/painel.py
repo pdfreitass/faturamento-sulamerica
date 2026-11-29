@@ -10,12 +10,13 @@ from pathlib import Path
 
 import uvicorn
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from faturamento.banco import Estado, GuiaDuplicada, NaoPodeApagar, RepositorioGuias
 from faturamento.guias import ErroValidacao, mascarar, validar_nova_guia
+from faturamento.robo import Execucao
 
 PASTA = Path(__file__).resolve().parent
 RAIZ = PASTA.parents[1]
@@ -33,10 +34,16 @@ AVISOS = {
     "criada": ("ok", "Guia registada."),
     "apagada": ("ok", "Guia apagada."),
     "nao_apaga": ("erro", "Esta guia já foi tratada pelo robô e não se pode apagar."),
+    "robo": ("ok", "O robô começou. Faça o login no Chrome do robô, se ele pedir."),
+    "robo_ocupado": ("erro", "O robô já está a trabalhar."),
+    "nada": ("erro", "Não há guias por faturar."),
+    "faturada": ("ok", "Guia marcada como faturada."),
+    "voltou": ("ok", "A guia voltou a \"por faturar\"."),
 }
 
 
-def criar_app(repo: RepositorioGuias, hoje=date.today) -> FastAPI:
+def criar_app(repo: RepositorioGuias, hoje=date.today, execucao: Execucao | None = None) -> FastAPI:
+    execucao = execucao or Execucao(repo)
     app = FastAPI(title="Faturamento SulAmérica", docs_url=None, redoc_url=None)
     app.mount("/static", StaticFiles(directory=PASTA / "static"), name="static")
     modelos = Jinja2Templates(directory=str(PASTA / "templates"))
@@ -48,7 +55,7 @@ def criar_app(repo: RepositorioGuias, hoje=date.today) -> FastAPI:
         return modelos.TemplateResponse(
             request, "guias.html",
             {"guias": guias, "por_faturar": contagem.get(Estado.POR_FATURAR, 0), "valores": valores or {}, "erros": erros or {},
-             "aviso": aviso, "hoje": hoje()},
+             "aviso": aviso, "hoje": hoje(), "robo": execucao.estado},
             status_code=status,
         )
 
@@ -77,7 +84,39 @@ def criar_app(repo: RepositorioGuias, hoje=date.today) -> FastAPI:
             return RedirectResponse("/?aviso=nao_apaga", status_code=303)
         return RedirectResponse("/?aviso=apagada", status_code=303)
 
+    @app.post("/faturar")
+    def faturar():
+        if not repo.contagem().get(Estado.POR_FATURAR):
+            return RedirectResponse("/?aviso=nada", status_code=303)
+        return RedirectResponse("/?aviso=" + ("robo" if execucao.iniciar() else "robo_ocupado"), status_code=303)
+
+    @app.get("/estado")
+    def estado():
+        e = execucao.estado
+        return JSONResponse({"a_correr": e.a_correr, "fase": e.fase, "feitas": e.feitas, "total": e.total})
+
+    @app.post("/robo/fechar")
+    def fechar_robo():
+        execucao.fechar_navegador()
+        return RedirectResponse("/", status_code=303)
+
+    @app.post("/guias/{ident}/faturada")
+    def marcar_faturada(ident: int):
+        _mudar_se(repo, ident, {Estado.EM_CONFERENCIA}, Estado.FATURADA, "Confirmada no portal.")
+        return RedirectResponse("/?aviso=faturada", status_code=303)
+
+    @app.post("/guias/{ident}/voltar")
+    def voltar(ident: int):
+        _mudar_se(repo, ident, {Estado.EM_CONFERENCIA, Estado.PROBLEMA}, Estado.POR_FATURAR, "")
+        return RedirectResponse("/?aviso=voltou", status_code=303)
+
     return app
+
+
+def _mudar_se(repo: RepositorioGuias, ident: int, de: set[Estado], para: Estado, motivo: str) -> None:
+    guia = repo.obter(ident)
+    if guia and guia.estado in de:
+        repo.mudar_estado(ident, para, motivo)
 
 
 def main() -> None:

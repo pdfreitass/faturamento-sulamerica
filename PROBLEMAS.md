@@ -1,6 +1,9 @@
 # Problemas e dúvidas
 
 ## Em aberto
+- 🔧 **Primeira corrida real do botão Faturar.** O robô só foi testado no portal falso. Correr na clínica com 1 guia e conferir.
+- ⚠️ **Códigos 5000xxxx sem terapia.** Enquanto a Bruna não disser a que terapia corresponde cada um, as guias com esses
+  códigos ficam em "Problema" (de propósito).
 - ❓ **Fechamento de lote.** O portal tem "Fechamento de lote" e "2ª via de GRD". Depois de confirmar as guias é preciso fechar
   um lote? A Bruna faz isso, e quando?
 - ❓ **Que terapia é cada código 5000xxxx.** 50000470 (59,66), 50000616 (59,66) e 50000080 (61,92): psicologia, fono, TO ou nutrição?

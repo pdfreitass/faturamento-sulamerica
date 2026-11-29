@@ -28,3 +28,12 @@
 .aviso-guias { display: flex; gap: 8px; align-items: center; margin: 0 0 16px; }
 .sessoes-datas, .motivo { display: block; font-size: 0.8rem; }
 .nota-robo { display: flex; gap: 6px; align-items: center; margin-top: 12px; }
+
+.robo-barra { display: grid; gap: 8px; margin-bottom: 14px; padding: 12px; border: 1px solid var(--linha); border-radius: 10px; background: var(--superficie-2); }
+.robo-barra p { margin: 0; }
+.robo-barra p .ic { vertical-align: -3px; margin-right: 4px; }
+.robo-fase { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+.roda { animation: girar 1.2s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .roda { animation: none; } }
+.acoes-guia { display: flex; flex-wrap: wrap; gap: 6px; }
