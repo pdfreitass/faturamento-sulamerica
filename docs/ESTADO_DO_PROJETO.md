@@ -18,8 +18,10 @@ Projeto novo, separado da automação de confirmação por WhatsApp.
 - A responsável respondeu: token vazio, fatura por pacote e por mês, botão Confirmar, sem presenças na Amplimed, sem XML.
 - 29/11/2026: o passo a passo do mockup foi confirmado (com 3 correções), e chegaram o solicitante fixo, os códigos, os valores e a indicação clínica.
 - Plano proposto em [PLANO.md](PLANO.md), à espera da aprovação do Pedro.
-- Ainda não há código.
+- 29/11/2026: o Pedro aprovou o plano e a Bruna autorizou seguir. **Fase 1 em curso:** o gravador de telas (`mapear_portal.bat`) está pronto
+  e testado com páginas falsas. Falta uma pessoa fazer o login e percorrer as telas.
 
 ## Próximos passos
-1. Pedro aprova o plano (a forma de entrar as datas já está decidida).
-2. Fase 1: mapear o portal em modo leitura, sem submeter nada.
+1. Correr `mapear_portal.bat`, fazer o login e gravar cada tela (ver o README).
+2. Rever `capturas/mapa_*.md` e passar a versão limpa para `docs/MAPA_DO_PORTAL.md`.
+3. Fase 2: formulário de digitação das guias.
