@@ -1,0 +1,38 @@
+{
+  "_nota": "Regras fixas do faturamento SulAmerica (guia SP/SADT de terapias), dadas pela responsavel em 29/11/2026. Sem dados de pacientes.",
+  "solicitante": {
+    "nome": "Claudia Lauand",
+    "conselho": "CRM",
+    "uf": "RJ",
+    "numero_conselho": "593949",
+    "cbo": "225125"
+  },
+  "campos_fixos": {
+    "token": "",
+    "carater_atendimento": "Eletivo",
+    "data_solicitacao": "igual a data da autorizacao",
+    "atendimento_rn": "Nao",
+    "tipo_atendimento": "Outras terapias",
+    "indicacao_acidente": "Nao acidente",
+    "tipo_consulta": "Por encaminhamento",
+    "regime_atendimento": "Ambulatorial",
+    "quantidade_por_sessao": 1,
+    "hora_sessao": "qualquer"
+  },
+  "indicacao_clinica": {
+    "fisioterapia": "patologia neurologica",
+    "psicologia": "TAG",
+    "fonoaudiologia": "dificuldade de fala"
+  },
+  "procedimentos": {
+    "20103476": {"valor": 33.35, "terapia": "fisioterapia", "descricao": "Patol neurolog com depend de ativid da vida diaria"},
+    "20103514": {"valor": 21.63, "terapia": "fisioterapia", "descricao": "Patologia osteomioarticular em difer seg da coluna"},
+    "50000470": {"valor": 59.66, "terapia": "a confirmar"},
+    "50000616": {"valor": 59.66, "terapia": "a confirmar"},
+    "50000080": {"valor": 61.92, "terapia": "a confirmar"}
+  },
+  "regras": {
+    "datas_antes_da_autorizacao": "lancar com a data da autorizacao (regra da SulAmerica)",
+    "fisioterapia_dois_codigos": "cada data da guia vai nos dois codigos"
+  }
+}

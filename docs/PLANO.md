@@ -35,5 +35,5 @@ persistente), SQLite local e pytest.
 
 ## O que é preciso do Pedro ou da responsável antes da Fase 2
 1. ~~Decidir como entram as datas das sessões~~: a equipa digita (28/11/2026).
-2. A tabela de códigos, valores, indicação clínica e tipo de consulta de cada terapia.
+2. ~~A tabela de códigos e valores~~: recebida em 29/11 (`config/faturamento.json`). Falta saber que terapia é cada código 5000xxxx.
 3. As dúvidas de `PROBLEMAS.md`.

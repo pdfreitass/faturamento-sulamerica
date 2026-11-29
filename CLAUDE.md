@@ -23,5 +23,6 @@
 - **O login, o captcha e os códigos por SMS ou e-mail ficam com uma pessoa.** Não se contornam.
   A sessão do navegador fica em `perfil_sulamerica/` (ignorado).
 - Credenciais só no `.env` (fora do git).
+- Os dados internos da clínica (médico solicitante, códigos, valores) **vão** para este repositório privado, em `config/`.
 - Quando o programa não fatura uma guia (por dúvida ou de propósito), fica registado com o motivo e entra no relatório.
 - Testes: `uv run pytest`.
