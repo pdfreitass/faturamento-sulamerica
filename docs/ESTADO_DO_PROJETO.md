@@ -11,6 +11,7 @@ Projeto novo, separado da automação de confirmação por WhatsApp.
   O robô preenche o formulário do portal.
 - 28/11/2026: as datas das sessões são digitadas pela equipa a partir da guia em papel (sem foto nem leitura automática).
 - 29/11/2026: a responsável confirmou o mockup com pequenas correções; as regras fixas e os códigos ficam em `config/faturamento.json`.
+- 29/11/2026: a entrada das guias é uma página "Guias por faturar" (carteira + senha + datas num calendário), com o estado de cada guia.
 - O login, o captcha e os códigos ficam com uma pessoa. Dados de pacientes nunca vão para o git.
 
 ## Estado atual (28/11/2026)

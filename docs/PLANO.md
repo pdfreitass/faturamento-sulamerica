@@ -19,6 +19,11 @@ persistente), SQLite local e pytest.
   as datas das sessões e, se o portal não os trouxer, o solicitante e os números da VPP.
 - Uma tabela de configuração por terapia (código, valor, indicação clínica, tipo de atendimento e de consulta), preenchida com a responsável.
 - **As datas são digitadas pela equipa** a partir da guia em papel (decisão do Pedro, 28/11/2026), num formulário simples por guia.
+- **Página "Guias por faturar"** (decisão do Pedro, 29/11/2026), no estilo do painel das confirmações, a correr no PC da clínica:
+  - "Nova guia": carteira e senha (da VPP) e as datas das sessões clicadas num calendário (da guia comprovante presencial);
+  - lista com o estado de cada guia: por faturar, à espera de conferência, faturada, ou com problema e o motivo;
+  - botão "Faturar", que manda o robô tratar as guias uma a uma.
+- O resto (códigos, valores, solicitante, campos fixos) vem de `config/faturamento.json` e do portal.
 - Os dados ficam no SQLite local (fora do git).
 
 ## Fase 3: preencher em modo conferência
