@@ -22,17 +22,41 @@
   "indicacao_clinica": {
     "fisioterapia": "patologia neurologica",
     "psicologia": "TAG",
-    "fonoaudiologia": "dificuldade de fala"
+    "fonoaudiologia": "dificuldade de fala",
+    "terapia_ocupacional": "patologia neurologica"
   },
   "procedimentos": {
-    "20103476": {"valor": 33.35, "terapia": "fisioterapia", "descricao": "Patol neurolog com depend de ativid da vida diaria"},
-    "20103514": {"valor": 21.63, "terapia": "fisioterapia", "descricao": "Patologia osteomioarticular em difer seg da coluna"},
-    "50000470": {"valor": 59.66, "terapia": "a confirmar"},
-    "50000616": {"valor": 59.66, "terapia": "a confirmar"},
-    "50000080": {"valor": 61.92, "terapia": "a confirmar"}
+    "20103476": {
+      "valor": 33.35,
+      "terapia": "fisioterapia",
+      "descricao": "Patol neurolog com depend de ativid da vida diaria"
+    },
+    "20103514": {
+      "valor": 21.63,
+      "terapia": "fisioterapia",
+      "descricao": "Patologia osteomioarticular em difer seg da coluna"
+    },
+    "50000470": {
+      "valor": 59.66,
+      "terapia": "a confirmar"
+    },
+    "50000616": {
+      "valor": 59.66,
+      "terapia": "a confirmar"
+    },
+    "50000080": {
+      "valor": 61.92,
+      "terapia": "a confirmar"
+    }
   },
   "regras": {
     "datas_antes_da_autorizacao": "lancar com a data da autorizacao (regra da SulAmerica)",
     "fisioterapia_dois_codigos": "cada data da guia vai nos dois codigos"
-  }
+  },
+  "guia_sadt_para": [
+    "fisioterapia",
+    "psicologia",
+    "fonoaudiologia",
+    "terapia_ocupacional"
+  ]
 }
