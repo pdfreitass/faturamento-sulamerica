@@ -16,6 +16,8 @@
 - ❓ **Profissional executante.** A folha presencial tem o executante (o fisioterapeuta). O portal pede-o em algum campo?
 
 ## Resolvidos
+- ✅ **"Conexão recusada" ao abrir a página** (30/11/2026). O `.bat` abria o navegador antes de o servidor arrancar.
+  Agora o próprio programa (`--abrir`) espera que a página responda e só depois abre o navegador.
 - ✅ **Mapa do portal** (29/11/2026). Ver `docs/MAPA_DO_PORTAL.md`. Só há um campo de guia ("Número Guia Operadora"), onde vai o
   "Nº da Guia no Prestador" da VPP. A senha já vem preenchida. O nº de autorização na lista é igual à senha. As datas da
   autorização e da validade não vêm: copiam-se da VPP.

@@ -119,9 +119,31 @@ def _mudar_se(repo: RepositorioGuias, ident: int, de: set[Estado], para: Estado,
         repo.mudar_estado(ident, para, motivo)
 
 
+def _abrir_quando_pronto(url: str) -> None:
+    """Abre o navegador só depois de o servidor aceitar ligações (evita o "conexão recusada")."""
+    import socket
+    import time
+    import webbrowser
+
+    for _ in range(120):
+        try:
+            with socket.create_connection(("127.0.0.1", PORTA), timeout=0.5):
+                break
+        except OSError:
+            time.sleep(0.5)
+    webbrowser.open(url)
+
+
 def main() -> None:
+    import sys
+    import threading
+
     app = criar_app(RepositorioGuias(BASE_DE_DADOS))
-    print(f"Guias por faturar: http://127.0.0.1:{PORTA}")
+    url = f"http://127.0.0.1:{PORTA}"
+    print(f"Guias por faturar: {url}")
+    print("Deixe esta janela aberta enquanto usa a pagina.")
+    if "--abrir" in sys.argv:
+        threading.Thread(target=_abrir_quando_pronto, args=(url,), daemon=True).start()
     uvicorn.run(app, host="127.0.0.1", port=PORTA, log_level="warning")
 
 

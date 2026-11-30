@@ -29,7 +29,10 @@ Projeto novo, separado da automação de confirmação por WhatsApp.
   preenche cada guia e para antes do Confirmar; a pessoa confere, confirma no portal e marca "Já confirmei no portal".
   Está testado num portal falso com os mesmos seletores (48 testes). **Ainda não correu no portal real.**
 
+- 30/11/2026: **instalado no PC da clínica** (48 testes a passar, Chrome encontrado).
+  Corrigido o `guias_por_faturar.bat`, que abria o navegador antes de a página estar pronta.
+
 ## Próximos passos
-1. Instalar no PC da clínica (git clone, uv sync) e fazer a primeira corrida real com 1 guia, em modo conferência.
+1. Fazer a primeira corrida real com 1 guia, em modo conferência (já instalado na clínica).
 2. Esclarecer com a Bruna o "Fechamento de lote", os códigos 5000xxxx e a indicação da nutrição.
 3. Fase 4 (só com a autorização do Pedro): o robô clica em Confirmar sozinho e lê o número do protocolo.
