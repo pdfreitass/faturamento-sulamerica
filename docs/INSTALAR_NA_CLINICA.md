@@ -31,7 +31,15 @@ uv sync
 
 Não é preciso `.env` nem senhas no projeto: o login do portal é sempre feito à mão, no Chrome do robô.
 
-## 2. Usar no dia a dia
+## 2. Primeira corrida (só uma vez, com uma guia de fisioterapia)
+1. Registar **uma única** guia de fisioterapia (os códigos 20103476 e 20103514 já estão configurados).
+2. Carregar em **Faturar**, fazer o login no Chrome do robô e esperar que a guia fique "Esperando conferência".
+3. Na aba da guia, conferir campo a campo com a VPP e a guia presencial: o nº da guia, as datas da autorização e da
+   validade, o solicitante, o CBO, Outras Terapias, as linhas (uma por sessão em cada código) e o valor total.
+4. Só se estiver tudo certo, clicar em **Confirmar** no portal, e depois em "Já confirmei no portal" na lista.
+5. Se algo estiver errado, **não confirmar**: fechar a aba, anotar o que está mal e avisar o Pedro.
+
+## 3. Usar no dia a dia
 
 1. Duplo clique em **`guias_por_faturar.bat`**. Ele faz o `git pull`, abre a página http://127.0.0.1:8020 e deixa uma
    janela preta aberta, que tem de ficar aberta enquanto se usa a página.
@@ -50,7 +58,7 @@ Não é preciso `.env` nem senhas no projeto: o login do portal é sempre feito 
 5. As guias em **Problema** mostram o motivo. Corrigir (ou apagar e registar de novo) e usar **"Voltar a por faturar"**.
 6. No fim, **"Fechar o Chrome do robô"**.
 
-## 3. O que fica só neste PC (nunca vai para o git)
+## 4. O que fica só neste PC (nunca vai para o git)
 - `dados/faturamento.db`: as guias registadas.
 - `perfil_sulamerica/`: a sessão do Chrome do robô.
 
